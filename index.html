@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E12">
+<title>Auto Detailing — İstanbul oto detailing: pasta cila, seramik, PPF</title>
+<!-- Превью ссылки в WhatsApp и поиске. Под клиента поменяй тексты, адрес сайта и картинку og-cover.jpg (1200×630).
+     WhatsApp не выполняет скрипты, поэтому тексты стоят здесь, а не в settings.js -->
+<meta name="description" content="Oto detailing işletmesi için demo site: yıkama, iç temizlik, pasta cila, seramik ve PPF. Fiyatlar açık, hesaplama 1 dakika.">
+<link rel="canonical" href="https://sattorovx.github.io/auto-detailing-istanbul/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Auto Detailing">
+<meta property="og:title" content="Tozlu girer, yepyeni çıkar">
+<meta property="og:description" content="Oto detailing işletmesi için demo site: fiyatlar açık, hesaplama 1 dakika, talepler doğrudan WhatsApp’a.">
+<meta property="og:url" content="https://sattorovx.github.io/auto-detailing-istanbul/">
+<meta property="og:image" content="https://sattorovx.github.io/auto-detailing-istanbul/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aynı araç, detailing öncesi ve sonrası">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Первый кадр hero запрашивается сразу, до скриптов. Поменяешь heroPhoto в settings.js — поменяй имя и здесь -->
+<link rel="preload" as="image" type="image/webp" href="media/hero-2-first-960.webp" media="(max-width: 899px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="media/hero-2-first.webp" media="(min-width: 900px)" fetchpriority="high">
+<link rel="stylesheet" href="shared/fonts/tiktok-sans.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="shared/fonts/geologica.css">
+<script>
+  /* При обновлении страница всегда открывается с самого начала, а не с того места, где была */
+  (function () {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (!nav || nav.type === "navigate") return;
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    function top() { window.scrollTo(0, 0); }
+    top();
+    window.addEventListener("load", function () {
+      if (window.ScrollTrigger && ScrollTrigger.clearScrollMemory) ScrollTrigger.clearScrollMemory("manual");
+      top();
+      requestAnimationFrame(top);
+    });
+  })();
+</script>
+<script src="settings.js"></script>
+<script src="look.js"></script>
+<script src="photos.js"></script>
+<link rel="stylesheet" href="shared/origin-button.css">
+<link rel="stylesheet" href="shared/site.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="screens.css">
+<link rel="stylesheet" href="quiz.css">
+<!-- Всё, что есть только на телефоне: компьютерной версии этот файл не касается -->
+<link rel="stylesheet" href="mobile.css" media="(max-width: 899px)">
+</head>
+<body>
+<!-- Шапка вне первого экрана: она закреплена сверху на всей странице -->
+<header class="bar">
+  <a class="bar__name" href="#hero">
+    <img src="logo-line-white.svg" alt="Auto Detailing" width="197" height="36">
+  </a>
+  <nav class="bar__nav">
+    <a class="bar__services" href="#services" data-text="messages.nav.services"></a>
+    <button class="bar__toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+      <span class="visually-hidden" data-text="texts.menu"></span>
+    </button>
+    <div class="bar__panel" id="menu">
+      <a class="bar__compare" href="#compare" data-text="messages.nav.compare"></a>
+      <a class="bar__more" href="#studio" data-text="messages.nav.studio"></a>
+      <a class="bar__more" href="#reviews" data-text="messages.nav.reviews"></a>
+      <a class="bar__more bar__more--phone" href="#process" data-text="messages.nav.process"></a>
+      <a class="bar__more bar__more--phone" href="#faq" data-text="messages.nav.faq"></a>
+      <button class="bar__phone" type="button" data-contact data-text="studio.phone"></button>
+      <button class="bar__quote origin-button" type="button" data-quote data-to-prices data-text="messages.quoteButton"></button>
+      <!-- На телефоне стоит первым пунктом меню (order в style.css); в конце, чтобы не сбить nth-of-type -->
+      <a class="bar__services bar__services--menu" href="#services" data-text="messages.nav.services"></a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" data-screen="hero">
+  <div class="stage">
+    <!-- Рисунок: его заменят снимки из photos или ролик из media -->
+    <div class="room" data-drawing aria-hidden="true">
+      <div class="room__wall"></div>
+      <div class="room__light"></div>
+      <div class="room__floor"></div>
+      <div class="world">
+        <div class="lamps"></div>
+        <div class="mirror"></div>
+        <div class="shadow"></div>
+        <div class="car"></div>
+      </div>
+    </div>
+    <div class="shot" aria-hidden="true">
+      <div class="shot__frame frame">
+        <div class="shot__media"><div class="shot__pair" data-drawing></div></div>
+      </div>
+    </div>
+    <div class="stage__top" aria-hidden="true"></div>
+    <div class="stage__shade" aria-hidden="true"></div>
+
+
+    <div class="hero__copy">
+      <div class="hero__text">
+        <h1><span class="hero__line" data-text="texts.heroTitle"></span> <span class="hero__line hero__line--2" data-text="texts.heroTitle2"></span></h1>
+        <p class="hero__place">
+          <svg class="hero__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-6.8-5.9-6.8-11.6a6.8 6.8 0 0 1 13.6 0c0 5.7-6.8 11.6-6.8 11.6z"/><circle cx="12" cy="9.9" r="2.5"/></svg>
+          <span><span data-text="texts.heroText"></span> <span data-text="studio.address"></span></span>
+        </p>
+      </div>
+      <div class="hero__side">
+        <p class="ready"><span data-text="texts.ready"></span> <b class="ready__value">%0</b> <span class="ready__hint" data-text="texts.readyHint"></span></p>
+        <div class="hero__buttons">
+          <button class="hero__cta origin-button" type="button" data-quote data-to-prices data-text="messages.quoteButton"></button>
+          <button class="hero__contact origin-button" type="button" data-contact data-text="texts.heroContact"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" data-screen="trust"></section>
+
+<section class="tool" data-screen="services">
+  <div class="tool__head">
+    <h2 data-text="texts.servicesTitle"></h2>
+    <p data-text="texts.servicesText"></p>
+    <fieldset class="classes"><legend class="visually-hidden" data-text="messages.classLabel"></legend></fieldset>
+  </div>
+  <!-- Виден только на телефоне: на экране один список, услуги или сборки -->
+  <div class="tool__tabs" role="group">
+    <button type="button" data-tab="services" aria-pressed="true" data-text="texts.tabServices"></button>
+    <button type="button" data-tab="packages" aria-pressed="false" data-text="texts.packagesTitle"></button>
+  </div>
+  <div class="tool__packages">
+    <h3 data-text="texts.packagesTitle"></h3>
+    <div class="packages"></div>
+  </div>
+  <div class="tool__car" aria-hidden="true">
+    <div class="tool__lamps"><i></i><i></i><i></i></div>
+    <div class="tool__world"><div class="shadow"></div><div class="car"></div></div>
+    <div class="tool__frame frame"><div class="shot__media"></div></div>
+    <div class="work">
+      <div class="work__text"><p class="work__name"></p></div>
+      <div class="work__photo"></div>
+    </div>
+  </div>
+  <ul class="services"></ul>
+  <div class="total">
+    <div class="total__sum">
+      <p class="total__value" aria-hidden="true"></p>
+      <p class="visually-hidden" data-total aria-live="polite"></p>
+      <p class="total__note"></p>
+    </div>
+    <button class="origin-button" type="button" data-text="messages.quoteButton"></button>
+  </div>
+</section>
+
+<section class="compare" data-screen="compare">
+  <div class="compare__scene">
+    <div class="compare__side compare__side--before">
+      <div class="compare__world"><div class="shadow"></div><div class="car" id="car-before"></div></div>
+      <div class="compare__frame frame"><div class="shot__media"></div></div>
+      <span class="compare__label" data-text="texts.before"></span>
+    </div>
+    <div class="compare__side compare__side--after">
+      <div class="compare__world"><div class="shadow"></div><div class="car" id="car-after"></div></div>
+      <div class="compare__frame frame"><div class="shot__media"></div></div>
+      <span class="compare__label" data-text="texts.after"></span>
+    </div>
+    <div class="compare__shade" aria-hidden="true"></div>
+    <div class="compare__rail" aria-hidden="true"></div>
+    <div class="beam" aria-hidden="true">
+      <i class="beam__lamp"></i><i class="beam__light"></i><i class="beam__core"></i>
+      <span class="beam__grip"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+    </div>
+  </div>
+  <div class="compare__head">
+    <h2 data-text="texts.compareTitle"></h2>
+    <p data-text="texts.compareText"></p>
+  </div>
+</section>
+
+<section class="studio" data-screen="studio"></section>
+
+<section class="reviews" data-screen="reviews"></section>
+
+<section class="process" data-screen="process"></section>
+
+<section class="quiz" id="quiz" data-screen="quiz"></section>
+
+<section class="faq" data-screen="faq"></section>
+
+<section class="final" data-screen="final"></section>
+</main>
+
+<footer>
+  <p class="footer__brand">
+    <a class="footer__name" href="#hero"><img src="logo-line-white.svg" alt="Auto Detailing" width="197" height="36"></a>
+    <span data-text="screens.footer"></span>
+  </p>
+  <button class="policy-link" type="button" data-policy data-text="messages.policy.link"></button>
+  <p class="footer__note" data-text="messages.demoNote"></p>
+  <!-- Условие лицензии снимков: автор и ссылка должны остаться, пока на сайте эти фото -->
+  <p class="footer__credits">Fotoğraflar (kırpılmış ve düzenlenmiş): <a href="https://commons.wikimedia.org/wiki/File:Auto_2025,_Zurich_(20251029-P1074560).jpg" target="_blank" rel="noopener">Tesla, Matti Blume</a>; <a href="https://commons.wikimedia.org/wiki/File:Togg_T10X_IAA_2025_DSC_1648.jpg" target="_blank" rel="noopener">Togg, Alexander-93</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
+</footer>
+
+<button class="messenger-button" type="button" data-contact>
+  <svg class="messenger-button__tg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.7-2.4-1.3-3.3-2.9-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.8.8-1 1.9-.6 3 .8 2.1 2.6 4 4.9 5 1.8.7 2.5.8 3.4.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>
+  <span class="visually-hidden" data-text="messages.messengerButton"></span>
+</button>
+
+<script src="shared/site.js"></script>
+<script src="shared/origin-button.js"></script>
+<script src="shared/vendor/gsap.min.js"></script>
+<script src="shared/vendor/ScrollTrigger.min.js"></script>
+<script src="car.js"></script>
+<script src="script.js"></script>
+<script src="screens.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

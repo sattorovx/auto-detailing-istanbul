@@ -1,0 +1,32 @@
+/* TikTok Sans: заголовки сайта. Кириллица и латиница, грузится, только когда шрифт выбран в tweaks.
+   Переменная толщина 400 700.
+   Ширина 125 % зашита в файлы. */
+/* cyrillic */
+@font-face {
+  font-family: "TikTok Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("tiktok-sans-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* турецкие буквы ğ, ş, İ и знак ₺ */
+@font-face {
+  font-family: "TikTok Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("tiktok-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+20A0-20BC, U+20BE-20C4;
+}
+
+/* латиница с ç, ö, ü, ı */
+@font-face {
+  font-family: "TikTok Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("tiktok-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
