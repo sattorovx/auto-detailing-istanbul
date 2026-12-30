@@ -605,10 +605,25 @@ footer { padding: calc(56px * var(--s)) calc(var(--edge) + 72px) calc(56px * var
 }
 
 /* Кнопка мессенджера: зелёный WhatsApp */
-.messenger-button { overflow: hidden; background: linear-gradient(#2BD366, #1DA851); }
+.messenger-button { background: linear-gradient(#2BD366, #1DA851); }
 .messenger-button svg { transform: none; }
-.footer__credits { flex-basis: 100%; margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-.footer__credits a { color: inherit; }
+/* Две волны расходятся от кнопки. Двигаются только transform и opacity: прокрутку это не тормозит */
+.messenger-button::before, .messenger-button::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: #2BD366; opacity: 0; pointer-events: none; }
+/* Подпись выезжает слева при наведении; для чтения с экрана она есть всегда */
+.messenger-button__label { position: absolute; right: calc(100% + 12px); padding: 10px 16px; border-radius: 999px; background: #fff; color: #14261B; font: 500 16px/1.2 "TikTok Sans", sans-serif; white-space: nowrap; box-shadow: 0 4px 16px rgb(0 0 0 / 0.2); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.messenger-button:focus-visible .messenger-button__label { opacity: 1; }
+@media (hover: hover) { .messenger-button:hover .messenger-button__label { opacity: 1; } }
+html:not(.is-still) .messenger-button:not(.is-hidden) { animation: wa-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+html:not(.is-still) .messenger-button::before { animation: wa-wave 2.6s ease-out infinite; }
+html:not(.is-still) .messenger-button::after { animation: wa-wave 2.6s 1.3s ease-out infinite; }
+html:not(.is-still) .messenger-button__icon { animation: wa-ring 5.2s 1s ease-in-out infinite; }
+html:not(.is-still) .messenger-button:not(:hover, :focus-visible) .messenger-button__label { transform: translateX(10px); }
+/* Анимации отключены в системе: кнопка стоит на месте, вокруг неё только мягкое свечение */
+.is-still .messenger-button::before { inset: -7px; animation: wa-glow 3.6s ease-in-out infinite; }
+@keyframes wa-pop { from { transform: scale(0.6); opacity: 0; } }
+@keyframes wa-wave { from { transform: scale(1); opacity: 0.55; } 80%, to { transform: scale(1.75); opacity: 0; } }
+@keyframes wa-ring { 0%, 16%, to { transform: none; } 2% { transform: rotate(-16deg) scale(1.1); } 5% { transform: rotate(14deg) scale(1.1); } 8% { transform: rotate(-10deg) scale(1.08); } 11% { transform: rotate(7deg) scale(1.04); } 14% { transform: rotate(-3deg); } }
+@keyframes wa-glow { 0%, to { opacity: 0.12; } 50% { opacity: 0.4; } }
 /* Шапка теперь вне .stage: те же цвета кнопки, что были у неё внутри первого экрана */
 .bar .origin-button { --ob-fill: var(--scene-text); --ob-fill-text: var(--scene); --ob-ring: var(--scene-text); --ob-radius: 999px; }
 .bar :focus-visible { outline-color: var(--accent); }

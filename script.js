@@ -777,7 +777,7 @@
       value.replaceChildren();
       text.split("").forEach(function (symbol) {
         var digit = /\d/.test(symbol);
-        var cell = add(value, "span", digit ? "digit" : "", digit ? "" : symbol);
+        var cell = add(value, "span", digit ? "digit" : text.includes("’") && value.children.length >= text.indexOf("’") ? "total__from" : "", digit ? "" : symbol);
         if (digit) add(cell, "i", "", "0\n1\n2\n3\n4\n5\n6\n7\n8\n9");
       });
       lastLength = text.length;
@@ -865,8 +865,8 @@
       }
     } else note.textContent = ids.length ? texts.totalServices : texts.totalEmptyText;
     $(".total").classList.toggle("is-empty", !ids.length);
-    $("[data-total]").textContent = ids.length ? Site.fromPrice(set.total) : texts.totalEmpty;
-    if (ids.length) showSum(Site.fromPrice(set.total));
+    $("[data-total]").textContent = ids.length ? Site.totalPrice(set.total) : texts.totalEmpty;
+    if (ids.length) showSum(Site.totalPrice(set.total));
     else {
       value.textContent = texts.totalEmpty;
       lastLength = 0;

@@ -22,6 +22,11 @@
     return formatPrice(number) + "’den";
   }
 
+  /* Итог словами: в списке цен «…TL’den» привычно, а отдельная сумма без «başlar» обрывается */
+  function totalPrice(number) {
+    return fromPrice(number) + " başlar";
+  }
+
   function find(kind, id) {
     var item = (kind === "package" ? settings.packages : settings.services)
       .find(function (entry) { return entry.id === id; });
@@ -567,7 +572,7 @@
       { label: words.messageCar, value: settings.classes.find(function (item) { return item.id === classId; }).label },
       { label: words.messageWork, value: request.consult || !work.length ? words.messageConsult : work.join(", ") },
       request.photos ? { label: words.messagePhotos, value: words.messagePhotosCount.replace("{n}", request.photos) } : null,
-      { label: words.messagePrice, value: hasPrice ? fromPrice(set.total) : words.messageNoPrice },
+      { label: words.messagePrice, value: hasPrice ? formatPrice(set.total) : words.messageNoPrice },
       { label: words.messagePhone, value: request.phone },
       { label: words.messageReply, value: reply ? reply.message : "—" },
     ].filter(Boolean);
@@ -656,6 +661,7 @@
   window.Site = {
     formatPrice: formatPrice,
     fromPrice: fromPrice,
+    totalPrice: totalPrice,
     price: price,
     quote: quote,
     getClass: getClass,

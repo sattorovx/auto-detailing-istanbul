@@ -464,7 +464,7 @@
   write.type = "button";
   write.setAttribute("data-contact", "");
   var contacts = add(final, "dl", "final__contacts");
-  [[data.final.address, settings.studio.city + ", " + settings.studio.address], [data.final.hours, settings.studio.hours], [data.final.phone, settings.studio.phone]].forEach(function (pair, index) {
+  [[data.final.address, settings.studio.addressFull], [data.final.hours, settings.studio.hours], [data.final.phone, settings.studio.phone]].forEach(function (pair, index) {
     var row = add(contacts, "div", "");
     add(row, "dt", "", pair[0] + ":");
     var value = add(row, "dd", "");
@@ -498,7 +498,7 @@
     box.append(frame);
     var info = document.createElement("p");
     info.className = "map-dialog__info";
-    info.append($(".hero__pin").cloneNode(true), settings.studio.city + ", " + settings.studio.address + " · " + settings.studio.hours);
+    info.append($(".hero__pin").cloneNode(true), settings.studio.addressFull + " · " + settings.studio.hours);
     Site.openDialog({ title: data.final.mapTitle, content: [box, info], className: "site-dialog--map" });
   }
 

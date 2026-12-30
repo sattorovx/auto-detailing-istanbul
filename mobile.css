@@ -20,7 +20,7 @@
 .ready { min-height: 40px; padding-right: 0; }
 .messenger-button { width: 48px; height: 48px; }
 .messenger-button > svg { width: 28px; height: 28px; }
-.messenger-button.is-early { visibility: hidden; opacity: 0; pointer-events: none; }
+.messenger-button.is-early { visibility: hidden; opacity: 0; pointer-events: none; animation: none; }
 
 /* ── Цифры: сетка во всю секцию, от блока остаётся только крест ── */
 .trust { padding: 0; background: color-mix(in oklab, var(--bg), var(--text) 4%); }
@@ -62,6 +62,8 @@
 .total { top: auto; bottom: 0; min-height: 68px; padding-block: 10px max(10px, env(safe-area-inset-bottom)); box-shadow: 0 -1px 0 var(--line); }
 .total.is-empty { position: static; }
 .total__value { font-size: calc(26px * var(--t)); }
+/* «’den başlar» на телефоне не помещается рядом с кнопкой */
+.total__from { display: none; }
 .total.is-empty .total__value { font-size: calc(17px * var(--t)); }
 .total .origin-button { min-height: 44px; }
 /* С клавиатуры строка не прячется под шапкой и суммой */

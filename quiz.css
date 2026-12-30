@@ -120,7 +120,7 @@
 .quiz-field__hint { margin-top: 6px; font-size: max(14px, calc(15px * var(--t))); color: var(--text-2); }
 
 /* Куда ответить: переключатель как классы машины на экране услуг */
-.quiz-replies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--radius); background: var(--well); }
+.quiz-replies { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: var(--radius); background: var(--well); }
 .quiz-reply { position: relative; flex: 1 1 0; min-width: 0; cursor: pointer; }
 .quiz-reply span { display: grid; place-items: center; min-height: 48px; padding: 4px 2px; line-height: 1.2; border-radius: var(--small-radius); font-size: calc(16px * var(--t)); color: var(--text-2); text-align: center; transition: background-color 0.2s, color 0.2s; }
 .quiz-reply input:checked + span { background: var(--text); color: var(--bg); }
@@ -134,16 +134,16 @@
 /* ── Спасибо ── */
 .quiz-thanks { margin-top: 12px; text-wrap: balance; font-size: calc(20px * var(--t)); line-height: 1.35; }
 .quiz-example { margin-top: calc(32px * var(--s)); }
-.quiz-chat { display: grid; gap: 16px; padding: 16px; border-radius: var(--radius); background: var(--chat); }
-.quiz-chat__from { display: flex; align-items: center; gap: 12px; font-size: calc(17px * var(--t)); font-weight: 500; color: #fff; }
+.quiz-chat { display: grid; gap: 16px; padding: 16px; border-radius: var(--radius); background: #EFEAE2; }
+.quiz-chat__from { display: flex; align-items: center; gap: 12px; font-size: calc(17px * var(--t)); font-weight: 500; color: #14261B; }
 .quiz-chat__icon, .quiz-chat__icon svg { display: block; width: 40px; height: 40px; flex: none; }
 .quiz-chat__icon circle { fill: var(--paper-ink); }
 .quiz-chat__icon path { fill: var(--accent); }
 .quiz-message {
   position: relative; margin-left: 8px; padding: 14px 16px 10px; border-radius: 14px 14px 14px 0;
-  background: var(--paper); color: var(--paper-ink); font-size: calc(16px * var(--t)); line-height: 1.35;
+  background: #fff; color: var(--paper-ink); font-size: calc(16px * var(--t)); line-height: 1.35;
 }
-.quiz-message::before { content: ""; position: absolute; left: -9px; bottom: 0; width: 10px; height: 18px; background: var(--paper); clip-path: path("M10 0 V18 H0 C6 15 9 9 10 0 Z"); }
+.quiz-message::before { content: ""; position: absolute; left: -9px; bottom: 0; width: 10px; height: 18px; background: #fff; clip-path: path("M10 0 V18 H0 C6 15 9 9 10 0 Z"); }
 .quiz-message__head { font-weight: 600; }
 .quiz-message dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 16px; margin-top: 8px; }
 .quiz-message dl div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding: 3px 0; }

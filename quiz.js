@@ -137,6 +137,7 @@
         input.value = shown = "+" + text.slice(plus + 1).replace(/[^\d()\- ]/g, "");
         return;
       }
+      if (!withCode && added.length === 14 && /^0090/.test(added)) added = added.slice(4);
       if ((withCode && added) || (added.length === 12 && /^90/.test(added))) added = added.slice(2);
       if (added.length === 11 && added[0] === "0") added = added.slice(1);
       // Вставлен целый номер — он заменяет набранное
@@ -357,7 +358,7 @@
           h("div", { class: "quiz-replies" }, words.replies.map(function (item) {
             var option = choice("radio", "reply", item.id, [h("span", {}, item.label)], "quiz-reply");
             option.input.defaultChecked = item.id === state.reply;
-            option.input.addEventListener("change", function () { state.reply = item.id; });
+            option.input.addEventListener("change", function () { state.reply = item.id; if (tried.contact) checkContact(false); });
             return option.el;
           })),
         ]),
@@ -445,7 +446,8 @@
     /* Проверка контакта. focus — поставить фокус на первое поле с ошибкой. */
     function checkContact(focus) {
       var digits = phoneValue.digits();
-      var phoneError = phoneValue.foreign() ? words.phoneForeign : !digits.length ? words.phoneEmpty : digits.length !== 10 ? words.phoneShort : "";
+      var phoneError = phoneValue.foreign() ? words.phoneForeign : !digits.length ? words.phoneEmpty : digits.length !== 10 ? words.phoneShort
+        : state.reply === "whatsapp" && digits[0] !== "5" ? words.phoneMobile : "";
       var consentError = consent.checked ? "" : words.consentError;
       setError("phone", phoneError);
       setError("consent", consentError);
@@ -580,7 +582,7 @@
       nav.hidden = done;
       var hasSum = !state.consult && ids.length > 0 && index < 2;
       sum.hidden = !hasSum;
-      if (hasSum) sum.lastChild.textContent = Site.fromPrice(set.total);
+      if (hasSum) sum.lastChild.textContent = Site.formatPrice(set.total);
     }
 
     function writeEstimate(set, classId) {
@@ -612,7 +614,7 @@
       });
       forLine.textContent = forClass;
       price.hidden = false;
-      price.textContent = Site.fromPrice(set.total);
+      price.textContent = Site.totalPrice(set.total);
       rows.replaceChildren.apply(rows, lines.map(function (line) {
         return h("div", {}, [
           h("dt", {}, [line[0], line[1] ? h("span", {}, line[1]) : null]),
